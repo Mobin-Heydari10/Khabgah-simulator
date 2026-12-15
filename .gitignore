@@ -1,0 +1,17 @@
+# Compiled files
+*.exe
+*.out
+*.o
+*.obj
+
+# IDE files
+.vscode/
+.idea/
+
+# Qt build files
+build/
+cmake-build-*/
+
+# Temporary files
+*.log
+*.tmp
