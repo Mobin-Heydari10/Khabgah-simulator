@@ -6,6 +6,9 @@ using namespace std;
 
 int Student::sequence[3]={1,1,1};
 
+Student::Student(){  
+}
+
 Student::Student(std::string n_n,std::string fn,std::string ln,Gender g,std::string t_n,int k,int r,Status s,std::string s_n){
     Student::setNat_Number(n_n);
     Student::setFirstname(fn);

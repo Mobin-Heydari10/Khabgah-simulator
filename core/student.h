@@ -13,6 +13,7 @@ enum Status{
 };
 class Student{
 public:
+    Student();
     Student(std::string n_n,std::string fn,std::string ln,Gender g,std::string t_n,int k,int r,Status s,std::string s_n);
     void setNat_Number(std::string n_n);
     void setFirstname(std::string fn);
