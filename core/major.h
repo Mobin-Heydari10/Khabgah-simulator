@@ -5,6 +5,7 @@
 
 class Major{
 public:
+    Major();
     Major(int c,std::string n,int cap);
 
     void setCode(int c);

@@ -4,6 +4,12 @@
 
 using namespace std;
 
+Major::Major(){
+    code=0;
+    name="";
+    capacity=0;
+}
+
 Major::Major(int c,string n,int cap){
     Major::setCode(c);
     Major::setName(n);
