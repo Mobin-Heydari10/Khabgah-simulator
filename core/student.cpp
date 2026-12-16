@@ -122,3 +122,33 @@ string Student::kodreshte(int reshte){
     }
     return "nothing";
 }
+
+string Student::generateStd_number(int reshte){
+    int number;
+
+    if(reshte==11){
+        number=sequence[0]++;
+    }
+    else if(reshte==12){
+        number=sequence[1]++;
+    }
+    else if(reshte==13){
+        number=sequence[2]++;
+    }
+    else{
+        return "";
+    }
+
+    string result="405"+to_string(reshte);
+
+    if(number<10){
+        result+="00";
+    }
+    else if(number<100){
+        result+="0";
+    }
+
+    result+=to_string(number);
+
+    return result;
+}

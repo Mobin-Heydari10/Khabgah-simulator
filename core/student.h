@@ -35,6 +35,7 @@ public:
     Status getSta()const;
     std::string getStd_number()const;
     static std::string kodreshte(int reshte);
+    static std::string generateStd_number(int reshte);
     bool operator==(const Student& other)const;
     bool operator<(const Student& other)const;
 
