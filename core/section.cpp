@@ -4,6 +4,11 @@
 
 using namespace std;
 
+Section::Section(){
+    id="";
+    student_count=0;
+}
+
 Section::Section(string i){
     Section::setId(i);
     student_count=0;

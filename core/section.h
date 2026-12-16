@@ -6,6 +6,7 @@
 
 class Section{
 public:
+    Section();
     Section(std::string id);
 
     void setId(std::string id);
