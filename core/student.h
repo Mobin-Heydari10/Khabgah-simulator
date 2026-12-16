@@ -13,6 +13,7 @@ enum Status{
 };
 class Student{
 public:
+    Student();
     Student(std::string n_n,std::string fn,std::string ln,Gender g,std::string t_n,int k,int r,Status s,std::string s_n);
     void setNat_Number(std::string n_n);
     void setFirstname(std::string fn);
@@ -34,6 +35,7 @@ public:
     Status getSta()const;
     std::string getStd_number()const;
     static std::string kodreshte(int reshte);
+    static std::string generateStd_number(int reshte);
     bool operator==(const Student& other)const;
     bool operator<(const Student& other)const;
 
