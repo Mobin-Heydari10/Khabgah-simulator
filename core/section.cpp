@@ -36,3 +36,9 @@ Section& Section::operator+=(const Student& s){
 
     return *this;
 }
+
+void Section::showStudents()const{
+    for(int i=0;i<student_count;i++){
+        cout<<students[i]<<endl;
+    }
+}

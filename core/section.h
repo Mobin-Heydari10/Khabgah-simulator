@@ -14,6 +14,8 @@ public:
 
     int getStudentCount()const;
 
+    void showStudents()const;
+    
     Section& operator+=(const Student& s);
 
 private:
