@@ -1,5 +1,5 @@
-#ifndef universityerror_h
-#define universityerror_h
+#ifndef universityError_h
+#define universityError_h
 #include <iostream>
 #include <string>
 

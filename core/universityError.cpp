@@ -1,5 +1,5 @@
 #include <iostream>
-#include "universityerror.h"
+#include "universityError.h"
 #include <string>
 
 using namespace std;
