@@ -6,15 +6,13 @@
 
 class Person {
 public:
-    Person(std::string nationalId, std::string firstName,
-           std::string lastName, std::string phone);
+    Person();
+    Person(std::string n, std::string f, std::string l, std::string p);
 
-    virtual ~Person();
-
-    void setNationalId(std::string nationalId);
-    void setFirstName(std::string firstName);
-    void setLastName(std::string lastName);
-    void setPhone(std::string phone);
+    void setNationalId(std::string n);
+    void setFirstName(std::string f);
+    void setLastName(std::string l);
+    void setPhone(std::string p);
 
     std::string getNationalId() const;
     std::string getFirstName() const;
@@ -22,6 +20,7 @@ public:
     std::string getPhone() const;
 
     virtual std::string getRole() const = 0;
+    virtual ~Person();
 
 private:
     std::string nationalId;

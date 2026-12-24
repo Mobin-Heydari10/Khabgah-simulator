@@ -1,46 +1,46 @@
 #include "person.h"
 
-using namespace std;
-
-Person::Person(string nationalId,string firstName,
-               string lastName,string phone) {
-    this->nationalId = nationalId;
-    this->firstName = firstName;
-    this->lastName = lastName;
-    this->phone = phone;
+Person::Person() {
 }
 
-Person::~Person() {
+Person::Person(std::string n, std::string f, std::string l, std::string p) {
+    nationalId = n;
+    firstName = f;
+    lastName = l;
+    phone = p;
 }
 
-void Person::setNationalId(string nationalId) {
-    this->nationalId = nationalId;
+void Person::setNationalId(std::string n) {
+    nationalId = n;
 }
 
-void Person::setFirstName(string firstName) {
-    this->firstName = firstName;
+void Person::setFirstName(std::string f) {
+    firstName = f;
 }
 
-void Person::setLastName(string lastName) {
-    this->lastName = lastName;
+void Person::setLastName(std::string l) {
+    lastName = l;
 }
 
-void Person::setPhone(string phone) {
-    this->phone = phone;
+void Person::setPhone(std::string p) {
+    phone = p;
 }
 
-string Person::getNationalId() const {
+std::string Person::getNationalId() const {
     return nationalId;
 }
 
-string Person::getFirstName() const {
+std::string Person::getFirstName() const {
     return firstName;
 }
 
-string Person::getLastName() const {
+std::string Person::getLastName() const {
     return lastName;
 }
 
-string Person::getPhone() const {
+std::string Person::getPhone() const {
     return phone;
+}
+
+Person::~Person() {
 }

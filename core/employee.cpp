@@ -1,30 +1,28 @@
 #include "employee.h"
 
-using namespace std;
-
-Employee::Employee(string nationalId, string firstName,
-                   string lastName, string phone,
-                   int employeeCode)
-    : Person(nationalId, firstName, lastName, phone) {
-    this->employeeCode = employeeCode;
+Employee::Employee(std::string n, std::string f, std::string l, std::string p,
+                   std::string c, std::string pass)
+    : Person(n, f, l, p) {
+    employeeCode = c;
+    password = pass;
 }
 
-void Employee::setEmployeeCode(int employeeCode) {
-    this->employeeCode = employeeCode;
+void Employee::setEmployeeCode(std::string c) {
+    employeeCode = c;
 }
 
-int Employee::getEmployeeCode() const {
+void Employee::setPassword(std::string pass) {
+    password = pass;
+}
+
+std::string Employee::getEmployeeCode() const {
     return employeeCode;
 }
 
-string Employee::getRole() const {
-    return "Employee";
+std::string Employee::getPassword() const {
+    return password;
 }
 
-bool Employee::login(int employeeCode,string password) const {
-    if (this->employeeCode == employeeCode && password == "admin") {
-        return true;
-    }
-
-    return false;
+std::string Employee::getRole() const {
+    return "Employee";
 }
