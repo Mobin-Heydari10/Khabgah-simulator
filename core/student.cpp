@@ -6,6 +6,9 @@ using namespace std;
 
 int Student::sequence[3]={1,1,1};
 
+Student::Student(){  
+}
+
 Student::Student(std::string n_n,std::string fn,std::string ln,Gender g,std::string t_n,int k,int r,Status s,std::string s_n){
     Student::setNat_Number(n_n);
     Student::setFirstname(fn);
@@ -118,4 +121,34 @@ string Student::kodreshte(int reshte){
         return "mica";
     }
     return "nothing";
+}
+
+string Student::generateStd_number(int reshte){
+    int number;
+
+    if(reshte==11){
+        number=sequence[0]++;
+    }
+    else if(reshte==12){
+        number=sequence[1]++;
+    }
+    else if(reshte==13){
+        number=sequence[2]++;
+    }
+    else{
+        return "";
+    }
+
+    string result="405"+to_string(reshte);
+
+    if(number<10){
+        result+="00";
+    }
+    else if(number<100){
+        result+="0";
+    }
+
+    result+=to_string(number);
+
+    return result;
 }
