@@ -1,13 +1,11 @@
-#include <iostream>
 #include "universityError.h"
-#include <string>
 
-using namespace std;
-
-UniversityError::UniversityError(string msg){
-    message=msg;
+UniversityError::UniversityError(std::string message) {
+    this->message = message;
 }
 
-string UniversityError::getMessage()const{
+UniversityError::~UniversityError() {}
+
+std::string UniversityError::getMessage() const {
     return message;
 }
