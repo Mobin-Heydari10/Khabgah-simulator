@@ -21,8 +21,8 @@ class Student : public Person {
 public:
     Student();
     Student(std::string n_n, std::string fn, std::string ln,
-            Gender g, std::string t_n, int k, int r,
-            Status s, std::string s_n);
+        Gender g, std::string t_n, int k, int r,
+        Status s, std::string s_n, bool wantsDorm = false);
 
     void setNat_Number(std::string n_n);
     void setFirstname(std::string fn);
@@ -61,8 +61,11 @@ public:
 
     Student(const Student& other);
     Student& operator=(const Student& other);
-    ~Student();                               
+    ~Student();
 
+    void setWantsDorm(bool wants);
+    bool getWantsDorm() const;
+    
 private:
     Gender gen;
     int konkur;
@@ -72,6 +75,7 @@ private:
 
     static int sequence[3];
     Document* docs[2];
+    bool wantsDorm;
 };
 
 std::string gendertostring(Gender gen);

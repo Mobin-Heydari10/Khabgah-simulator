@@ -10,19 +10,22 @@ int Student::sequence[3] = {1, 1, 1};
 Student::Student(){
     docs[0] = nullptr;
     docs[1] = nullptr;
+    wantsDorm = false;
 }
 Student::Student(std::string n_n, std::string fn, std::string ln,
                  Gender g, std::string t_n, int k, int r,
-                 Status s, std::string s_n)
+                 Status s, std::string s_n, bool wantsDorm)
     : Person(n_n, fn, ln, t_n) {
     setGen(g);
     setKonkur(k);
     setReshte(r);
     setSta(s);
     setStd_number(s_n);
+
     docs[0] = nullptr;
     docs[1] = nullptr;
 
+    this->wantsDorm = wantsDorm;
 }
 
 void Student::setNat_Number(std::string n_n) {
@@ -203,6 +206,7 @@ Student::Student(const Student& other)
     reshte = other.reshte;
     sta = other.sta;
     std_number = other.std_number;
+    wantsDorm = other.wantsDorm;
 
     docs[0] = nullptr;
     docs[1] = nullptr;
@@ -229,6 +233,7 @@ Student& Student::operator=(const Student& other) {
         reshte = other.reshte;
         sta = other.sta;
         std_number = other.std_number;
+        wantsDorm = other.wantsDorm;
 
         delete docs[0];
         delete docs[1];
@@ -252,4 +257,12 @@ Student& Student::operator=(const Student& other) {
 Student::~Student() {
     delete docs[0];
     delete docs[1];
+}
+
+void Student::setWantsDorm(bool wants) {
+    wantsDorm = wants;
+}
+
+bool Student::getWantsDorm() const {
+    return wantsDorm;
 }

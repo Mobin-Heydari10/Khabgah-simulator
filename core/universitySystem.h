@@ -6,6 +6,7 @@
 #include "student.h"
 #include "major.h"
 #include "section.h"
+#include "dormitory.h"
 
 class UniversitySystem {
 public:
@@ -13,10 +14,10 @@ public:
     UniversitySystem(const UniversitySystem& other);
     UniversitySystem& operator=(const UniversitySystem& other);
 
-    void registerStudent(std::string nat_number, std::string firstname,
-                         std::string lastname, Gender gen,
-                         std::string tel_number, int konkur, int reshte);
-
+   void registerStudent(std::string nat_number, std::string firstname,
+                    std::string lastname, Gender gen,
+                    std::string tel_number, int konkur, int reshte,
+                    bool wantsDorm);
     void confirmStudent(std::string nat_number);
     void rejectStudent(std::string nat_number);
     void searchStudent(std::string nat_number) const;
@@ -26,6 +27,14 @@ public:
     void showMajorReport() const;
     ~UniversitySystem();
 
+    void assignDormitories();
+    void showDormitoryStudents() const;
+    void showDormitoryWaitlists() const;
+    void addNationalCard(std::string nat_number, std::string cardNumber);
+    void addDiploma(std::string nat_number, double gpa, int year);
+    bool validateDocuments(std::string nat_number) const;
+    void showDocuments(std::string nat_number) const;
+
 private:
     Major majors[3];
 
@@ -34,6 +43,8 @@ private:
     int capacity;
 
     Section sections[6];
+    Dormitory boysDormitory;
+    Dormitory girlsDormitory;
     int section_count;
 
     void increaseCapacity();
