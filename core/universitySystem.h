@@ -10,6 +10,8 @@
 class UniversitySystem {
 public:
     UniversitySystem();
+    UniversitySystem(const UniversitySystem& other);
+    UniversitySystem& operator=(const UniversitySystem& other);
 
     void registerStudent(std::string nat_number, std::string firstname,
                          std::string lastname, Gender gen,
@@ -22,6 +24,7 @@ public:
     void buildSections();
     void showSections() const;
     void showMajorReport() const;
+    ~UniversitySystem();
 
 private:
     Major majors[3];

@@ -291,3 +291,50 @@ void UniversitySystem::showMajorReport()const{
         cout<<"----------------------"<<endl;
     }
 }
+UniversitySystem::UniversitySystem(const UniversitySystem& other) {
+    for (int i = 0; i < 3; i++) {
+        majors[i] = other.majors[i];
+    }
+
+    capacity = other.capacity;
+    student_count = other.student_count;
+    section_count = other.section_count;
+
+    students = new Student[capacity];
+
+    for (int i = 0; i < student_count; i++) {
+        students[i] = other.students[i];
+    }
+
+    for (int i = 0; i < 6; i++) {
+        sections[i] = other.sections[i];
+    }
+}
+UniversitySystem& UniversitySystem::operator=(const UniversitySystem& other) {
+    if (this != &other) {
+        delete[] students;
+
+        for (int i = 0; i < 3; i++) {
+            majors[i] = other.majors[i];
+        }
+
+        capacity = other.capacity;
+        student_count = other.student_count;
+        section_count = other.section_count;
+
+        students = new Student[capacity];
+
+        for (int i = 0; i < student_count; i++) {
+            students[i] = other.students[i];
+        }
+
+        for (int i = 0; i < 6; i++) {
+            sections[i] = other.sections[i];
+        }
+    }
+
+    return *this;
+}
+UniversitySystem::~UniversitySystem() {
+    delete[] students;
+}
