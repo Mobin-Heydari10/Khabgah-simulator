@@ -7,7 +7,10 @@ using namespace std;
 int Student::sequence[3] = {1, 1, 1};
 
 
-Student::Student(){}
+Student::Student(){
+    docs[0] = nullptr;
+    docs[1] = nullptr;
+}
 Student::Student(std::string n_n, std::string fn, std::string ln,
                  Gender g, std::string t_n, int k, int r,
                  Status s, std::string s_n)
@@ -17,6 +20,9 @@ Student::Student(std::string n_n, std::string fn, std::string ln,
     setReshte(r);
     setSta(s);
     setStd_number(s_n);
+    docs[0] = nullptr;
+    docs[1] = nullptr;
+
 }
 
 void Student::setNat_Number(std::string n_n) {
@@ -157,4 +163,93 @@ string Student::kodreshte(int reshte) {
     }
 
     return "nothing";
+}
+
+void Student::setDocument(int index, Document* doc) {
+    if (index >= 0 && index < 2) {
+        delete docs[index];
+        docs[index] = doc;
+    }
+}
+
+Document* Student::getDocument(int index) const {
+    if (index >= 0 && index < 2) {
+        return docs[index];
+    }
+
+    return nullptr;
+}
+
+bool Student::checkDocuments() const {
+    for (int i = 0; i < 2; i++) {
+        if (docs[i] == nullptr) {
+            return false;
+        }
+
+        if (!docs[i]->isValid(*this)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+   
+Student::Student(const Student& other)
+    : Person(other.getNat_Number(), other.getFirstname(),
+             other.getLastname(), other.getTel_number()) {
+
+    gen = other.gen;
+    konkur = other.konkur;
+    reshte = other.reshte;
+    sta = other.sta;
+    std_number = other.std_number;
+
+    docs[0] = nullptr;
+    docs[1] = nullptr;
+
+    if (other.docs[0] != nullptr) {
+        docs[0] = other.docs[0]->clone();
+    }
+
+    if (other.docs[1] != nullptr) {
+        docs[1] = other.docs[1]->clone();
+    }
+}
+
+
+Student& Student::operator=(const Student& other) {
+    if (this != &other) {
+        setNat_Number(other.getNat_Number());
+        setFirstname(other.getFirstname());
+        setLastname(other.getLastname());
+        setTel_number(other.getTel_number());
+
+        gen = other.gen;
+        konkur = other.konkur;
+        reshte = other.reshte;
+        sta = other.sta;
+        std_number = other.std_number;
+
+        delete docs[0];
+        delete docs[1];
+
+        docs[0] = nullptr;
+        docs[1] = nullptr;
+
+        if (other.docs[0] != nullptr) {
+            docs[0] = other.docs[0]->clone();
+        }
+
+        if (other.docs[1] != nullptr) {
+            docs[1] = other.docs[1]->clone();
+        }
+    }
+
+    return *this;
+}
+
+
+Student::~Student() {
+    delete docs[0];
+    delete docs[1];
 }

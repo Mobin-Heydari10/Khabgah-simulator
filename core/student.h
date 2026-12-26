@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include "person.h"
+#include "document.h"
 
 enum Gender {
     male,
@@ -54,6 +55,13 @@ public:
 
     friend std::ostream& operator<<(std::ostream& out,
                                    const Student& student);
+    void setDocument(int index, Document* document);
+    Document* getDocument(int index) const;
+    bool checkDocuments() const;
+
+    Student(const Student& other);
+    Student& operator=(const Student& other);
+    ~Student();                               
 
 private:
     Gender gen;
@@ -63,6 +71,7 @@ private:
     std::string std_number;
 
     static int sequence[3];
+    Document* docs[2];
 };
 
 std::string gendertostring(Gender gen);
