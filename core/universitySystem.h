@@ -30,6 +30,10 @@ public:
     void assignDormitories();
     void showDormitoryStudents() const;
     void showDormitoryWaitlists() const;
+    void addNationalCard(std::string nat_number, std::string cardNumber);
+    void addDiploma(std::string nat_number, double gpa, int year);
+    bool validateDocuments(std::string nat_number) const;
+    void showDocuments(std::string nat_number) const;
 
 private:
     Major majors[3];

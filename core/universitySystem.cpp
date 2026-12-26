@@ -2,6 +2,8 @@
 #include <string>
 #include "universitySystem.h"
 #include "universityError.h"
+#include "nationalCard.h"
+#include "diploma.h"
 
 using namespace std;
 
@@ -153,6 +155,9 @@ void UniversitySystem::confirmStudent(string nat_number){
         throw UniversityError("Student cannot be confirmed");
     }
 
+    if (!students[index].checkDocuments()) {
+        throw UniversityError("Student documents are missing or invalid");
+    }
     students[index].setSta(Status::confirmd);
 
     students[index].setStd_number(
@@ -437,4 +442,64 @@ void UniversitySystem::showDormitoryWaitlists() const {
 
     cout << "===== Girls Waitlist =====" << endl;
     girlsDormitory.showWaitlist();
+}
+
+void UniversitySystem::addNationalCard(string nat_number, string cardNumber) {
+    int index = findStudent(nat_number);
+
+    if (index == -1) {
+        throw UniversityError("Student not found");
+    }
+
+    students[index].setDocument(0, new NationalCard(cardNumber));
+
+    cout << "National card added successfully" << endl;
+}
+
+void UniversitySystem::addDiploma(string nat_number, double gpa, int year) {
+    int index = findStudent(nat_number);
+
+    if (index == -1) {
+        throw UniversityError("Student not found");
+    }
+
+    students[index].setDocument(1, new Diploma(gpa, year));
+
+    cout << "Diploma added successfully" << endl;
+}
+
+bool UniversitySystem::validateDocuments(string nat_number) const {
+    int index = findStudent(nat_number);
+
+    if (index == -1) {
+        throw UniversityError("Student not found");
+    }
+
+    return students[index].checkDocuments();
+}
+
+void UniversitySystem::showDocuments(string nat_number) const {
+    int index = findStudent(nat_number);
+
+    if (index == -1) {
+        throw UniversityError("Student not found");
+    }
+
+    for (int i = 0; i < 2; i++) {
+        Document* doc = students[index].getDocument(i);
+
+        if (doc == nullptr) {
+            cout << "Document " << i + 1 << ": Not registered" << endl;
+        }
+        else {
+            cout << doc->describe() << endl;
+
+            if (doc->isValid(students[index])) {
+                cout << "Valid" << endl;
+            }
+            else {
+                cout << "Invalid" << endl;
+            }
+        }
+    }
 }
