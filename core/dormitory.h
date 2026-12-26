@@ -23,7 +23,11 @@ public:
 
     void showStudents() const;
     void showWaitlist() const;
+    Dormitory(const Dormitory& other);
+    Dormitory& operator=(const Dormitory& other);
+    ~Dormitory();
 
+void clearLists();
 private:
     std::string name;
     Gender gender;

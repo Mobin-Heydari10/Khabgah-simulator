@@ -5,7 +5,10 @@
 
 using namespace std;
 
-UniversitySystem::UniversitySystem() {
+UniversitySystem::UniversitySystem()
+    : boysDormitory("Lavizan-Boys", Gender::male, 20),
+      girlsDormitory("Lavizan-Girls", Gender::female, 20) {
+
     majors[0] = Major(11, "Computer Engineering", 40);
     majors[1] = Major(12, "Electrical Engineering", 40);
     majors[2] = Major(13, "Mechanical Engineering", 30);
@@ -62,7 +65,10 @@ int UniversitySystem::countMajorStudents(int code)const{
     return count;
 }
 
-void UniversitySystem::registerStudent(string nat_number,string firstname,string lastname,Gender gen,string tel_number,int konkur,int reshte){
+void UniversitySystem::registerStudent(string nat_number, string firstname,
+                                        string lastname, Gender gen,
+                                       string tel_number, int konkur,
+                                       int reshte, bool wantsDorm) {
 
     if(nat_number.length()!=10){
         throw UniversityError("National code must have 10 digits");
@@ -118,17 +124,18 @@ void UniversitySystem::registerStudent(string nat_number,string firstname,string
     increaseCapacity();
     }
 
-    students[student_count]=Student(
-        nat_number,
-        firstname,
-        lastname,
-        gen,
-        tel_number,
-        konkur,
-        reshte,
-        Status::registered,
-        ""
-    );
+    students[student_count] = Student(
+    nat_number,
+    firstname,
+    lastname,
+    gen,
+    tel_number,
+    konkur,
+    reshte,
+    Status::registered,
+    "",
+    wantsDorm
+);
 
     student_count++;
 
@@ -309,6 +316,10 @@ UniversitySystem::UniversitySystem(const UniversitySystem& other) {
     for (int i = 0; i < 6; i++) {
         sections[i] = other.sections[i];
     }
+
+    boysDormitory = other.boysDormitory;
+    girlsDormitory = other.girlsDormitory;
+
 }
 UniversitySystem& UniversitySystem::operator=(const UniversitySystem& other) {
     if (this != &other) {
@@ -331,10 +342,99 @@ UniversitySystem& UniversitySystem::operator=(const UniversitySystem& other) {
         for (int i = 0; i < 6; i++) {
             sections[i] = other.sections[i];
         }
+
+        boysDormitory = other.boysDormitory;
+        girlsDormitory = other.girlsDormitory;
+
     }
 
     return *this;
 }
 UniversitySystem::~UniversitySystem() {
     delete[] students;
+}
+
+void UniversitySystem::assignDormitories() {
+    boysDormitory.clearLists();
+    girlsDormitory.clearLists();
+
+    Student* boys = new Student[student_count];
+    Student* girls = new Student[student_count];
+
+    int boysCount = 0;
+    int girlsCount = 0;
+
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].getSta() == Status::confirmd &&
+            students[i].getWantsDorm()) {
+
+            if (students[i].getGen() == Gender::male) {
+                boys[boysCount] = students[i];
+                boysCount++;
+            }
+            else {
+                girls[girlsCount] = students[i];
+                girlsCount++;
+            }
+        }
+    }
+
+    for (int i = 0; i < boysCount - 1; i++) {
+        for (int j = 0; j < boysCount - i - 1; j++) {
+            if (boys[j + 1] < boys[j]) {
+                Student temp = boys[j];
+                boys[j] = boys[j + 1];
+                boys[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < girlsCount - 1; i++) {
+        for (int j = 0; j < girlsCount - i - 1; j++) {
+            if (girls[j + 1] < girls[j]) {
+                Student temp = girls[j];
+                girls[j] = girls[j + 1];
+                girls[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < boysCount; i++) {
+        if (!boysDormitory.isFull()) {
+            boysDormitory.addStudent(boys[i]);
+        }
+        else {
+            boysDormitory.addToWaitlist(boys[i]);
+        }
+    }
+
+    for (int i = 0; i < girlsCount; i++) {
+        if (!girlsDormitory.isFull()) {
+            girlsDormitory.addStudent(girls[i]);
+        }
+        else {
+            girlsDormitory.addToWaitlist(girls[i]);
+        }
+    }
+
+    delete[] boys;
+    delete[] girls;
+
+    cout << "Dormitories assigned successfully" << endl;
+}
+
+void UniversitySystem::showDormitoryStudents() const {
+    cout << "===== Lavizan-Boys =====" << endl;
+    boysDormitory.showStudents();
+
+    cout << "===== Lavizan-Girls =====" << endl;
+    girlsDormitory.showStudents();
+}
+
+void UniversitySystem::showDormitoryWaitlists() const {
+    cout << "===== Boys Waitlist =====" << endl;
+    boysDormitory.showWaitlist();
+
+    cout << "===== Girls Waitlist =====" << endl;
+    girlsDormitory.showWaitlist();
 }

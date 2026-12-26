@@ -77,3 +77,58 @@ void Dormitory::showWaitlist() const {
         cout << waitlist[i] << endl;
     }
 }
+
+Dormitory::Dormitory(const Dormitory& other) {
+    name = other.name;
+    gender = other.gender;
+    capacity = other.capacity;
+    student_count = other.student_count;
+    waitlist_count = other.waitlist_count;
+
+    students = new Student[capacity];
+    waitlist = new Student[100];
+
+    for (int i = 0; i < student_count; i++) {
+        students[i] = other.students[i];
+    }
+
+    for (int i = 0; i < waitlist_count; i++) {
+        waitlist[i] = other.waitlist[i];
+    }
+}
+
+Dormitory& Dormitory::operator=(const Dormitory& other) {
+    if (this != &other) {
+        delete[] students;
+        delete[] waitlist;
+
+        name = other.name;
+        gender = other.gender;
+        capacity = other.capacity;
+        student_count = other.student_count;
+        waitlist_count = other.waitlist_count;
+
+        students = new Student[capacity];
+        waitlist = new Student[100];
+
+        for (int i = 0; i < student_count; i++) {
+            students[i] = other.students[i];
+        }
+
+        for (int i = 0; i < waitlist_count; i++) {
+            waitlist[i] = other.waitlist[i];
+        }
+    }
+
+    return *this;
+}
+
+Dormitory::~Dormitory() {
+    delete[] students;
+    delete[] waitlist;
+}
+
+void Dormitory::clearLists() {
+    student_count = 0;
+    waitlist_count = 0;
+}
