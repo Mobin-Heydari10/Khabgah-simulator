@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <string>
 #include "universitySystem.h"
@@ -6,13 +5,30 @@
 
 using namespace std;
 
-UniversitySystem::UniversitySystem(){
-    majors[0]=Major(11,"Computer Engineering",40);
-    majors[1]=Major(12,"Electrical Engineering",40);
-    majors[2]=Major(13,"Mechanical Engineering",30);
+UniversitySystem::UniversitySystem() {
+    majors[0] = Major(11, "Computer Engineering", 40);
+    majors[1] = Major(12, "Electrical Engineering", 40);
+    majors[2] = Major(13, "Mechanical Engineering", 30);
 
-    student_count=0;
-    section_count=0;
+    capacity = 10;
+    student_count = 0;
+    section_count = 0;
+
+    students = new Student[capacity];
+}
+
+void UniversitySystem::increaseCapacity() {
+    capacity = capacity * 2;
+
+    Student* newStudents = new Student[capacity];
+
+    for (int i = 0; i < student_count; i++) {
+        newStudents[i] = students[i];
+    }
+
+    delete[] students;
+
+    students = newStudents;
 }
 
 int UniversitySystem::findStudent(string nat_number)const{
@@ -98,8 +114,8 @@ void UniversitySystem::registerStudent(string nat_number,string firstname,string
         throw UniversityError("Major capacity is full");
     }
 
-    if(student_count>=100){
-        throw UniversityError("Student list is full");
+    if (student_count >= capacity) {
+    increaseCapacity();
     }
 
     students[student_count]=Student(

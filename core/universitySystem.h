@@ -1,34 +1,43 @@
-
 #ifndef universitysystem_h
 #define universitysystem_h
+
 #include <iostream>
 #include <string>
 #include "student.h"
 #include "major.h"
 #include "section.h"
 
-class UniversitySystem{
+class UniversitySystem {
 public:
     UniversitySystem();
-    void registerStudent(std::string nat_number,std::string firstname,std::string lastname,Gender gen,std::string tel_number,int konkur,int reshte);
+
+    void registerStudent(std::string nat_number, std::string firstname,
+                         std::string lastname, Gender gen,
+                         std::string tel_number, int konkur, int reshte);
+
     void confirmStudent(std::string nat_number);
     void rejectStudent(std::string nat_number);
-    void searchStudent(std::string nat_number)const;
-    void showStudents()const;
+    void searchStudent(std::string nat_number) const;
+    void showStudents() const;
     void buildSections();
-    void showSections()const;
-    void showMajorReport()const;
+    void showSections() const;
+    void showMajorReport() const;
 
 private:
     Major majors[3];
-    Student students[100];
-    Section sections[6];
 
+    Student* students;
     int student_count;
+    int capacity;
+
+    Section sections[6];
     int section_count;
-    int findStudent(std::string nat_number)const;
-    int findMajor(int code)const;
-    int countMajorStudents(int code)const;
+
+    void increaseCapacity();
+
+    int findStudent(std::string nat_number) const;
+    int findMajor(int code) const;
+    int countMajorStudents(int code) const;
 };
 
 #endif
